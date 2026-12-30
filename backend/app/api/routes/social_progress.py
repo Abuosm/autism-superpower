@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-
+from app.core.activity_registry import SOCIAL_SCENARIO_IDS
 from app.core.database import get_db
 from app.core.dependencies import require_roles
 from app.models.social_scenario_progress import SocialScenarioProgress
@@ -21,21 +21,22 @@ router = APIRouter(
 
 learner_required = require_roles("learner")
 
+VALID_SCENARIO_IDS = SOCIAL_SCENARIO_IDS
 
-VALID_SCENARIO_IDS = {
-    "class-question",
-    "class-noise",
-    "class-group",
-    "cafe-order",
-    "cafe-menu",
-    "cafe-wait",
-    "park-play",
-    "park-space",
-    "park-break",
-    "shop-item",
-    "shop-change",
-    "shop-queue",
-}
+# VALID_SCENARIO_IDS = {
+#     "class-question",
+#     "class-noise",
+#     "class-group",
+#     "cafe-order",
+#     "cafe-menu",
+#     "cafe-wait",
+#     "park-play",
+#     "park-space",
+#     "park-break",
+#     "shop-item",
+#     "shop-change",
+#     "shop-queue",
+# }
 
 
 def validate_scenario_id(scenario_id: str):

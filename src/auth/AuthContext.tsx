@@ -1,3 +1,4 @@
+
 import {
   useCallback,
   useEffect,
@@ -13,12 +14,53 @@ import {
   TOKEN_KEY,
   getApiErrorMessage,
 } from './authClient'
+
 import type {
   AuthContextValue,
   AuthUser,
   LoginResponse,
   RegisterData,
 } from './types'
+
+// Authenticated API request helper.
+// Used by LearnerDashboard and other protected modules.
+export async function authenticatedFetch(
+  path: string,
+  init: RequestInit = {},
+): Promise<Response> {
+  let token: string | null
+
+  try {
+    token = localStorage.getItem(TOKEN_KEY)
+  } catch {
+    throw new Error('Unable to access your login session.')
+  }
+
+  if (!token) {
+    window.dispatchEvent(new Event('auth-session-expired'))
+    throw new Error('Please log in again to continue.')
+  }
+
+  const headers = new Headers(init.headers)
+
+  headers.set('Accept', 'application/json')
+  headers.set('Authorization', `Bearer ${token}`)
+
+  const url = path.startsWith('http')
+    ? path
+    : `${API_BASE_URL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`
+
+  const response = await fetch(url, {
+    ...init,
+    headers,
+  })
+
+  if (response.status === 401) {
+    window.dispatchEvent(new Event('auth-session-expired'))
+  }
+
+  return response
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null)
@@ -32,6 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage errors in restricted browsing modes.
     }
+
     setUser(null)
     setToken(null)
   }, [])
@@ -48,6 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     localStorage.setItem(TOKEN_KEY, data.access_token)
+
     localStorage.setItem(
       EXPIRY_KEY,
       String(Date.now() + data.expires_in * 1000),
@@ -126,14 +170,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       if (!savedToken || !expiry || Date.now() >= expiry) {
         clearSession()
+
         if (!cancelled) {
           setIsLoading(false)
         }
+
         return
       }
 
       try {
-        const response = await fetch(`${API_BASE_URL}/users/me`, {
+        // Backend endpoint confirmed by OpenAPI: GET /api/v1/me
+        const response = await fetch(`${API_BASE_URL}/me`, {
           headers: {
             Accept: 'application/json',
             Authorization: `Bearer ${savedToken}`,

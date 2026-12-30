@@ -22,6 +22,8 @@ app.add_middleware(
         settings.FRONTEND_URL,
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
         "https://differential-air-longitude-score.trycloudflare.com",
         "https://purpose-dimension-holiday-accepted.trycloudflare.com",
     ],

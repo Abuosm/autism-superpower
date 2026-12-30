@@ -13,6 +13,7 @@ from app.api.routes import (
     social_progress,
     expression_progress,
     ai_assistant,
+    pathways,
 )
 
 api_router = APIRouter()
@@ -28,3 +29,4 @@ api_router.include_router(progress.router)
 api_router.include_router(social_progress.router)
 api_router.include_router(expression_progress.router)
 api_router.include_router(ai_assistant.router)
+api_router.include_router(pathways.router)

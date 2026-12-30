@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+﻿import { useEffect, useState, type CSSProperties } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Float, OrbitControls } from '@react-three/drei'
 import type { ThreeEvent } from '@react-three/fiber'
@@ -14,6 +14,7 @@ import {
   LayoutDashboard,
   Menu,
   Puzzle,
+  Route,
   Sparkles,
   X,
 } from 'lucide-react'
@@ -25,6 +26,7 @@ import SocialPracticeTown from './SocialPracticeTown'
 import ARDiscoveryLab from './ARDiscoveryLab'
 import LearnerDashboard from './LearnerDashboard'
 import AIAssistantWidget from './AIAssistantWidget'
+import PathwayPlanner from './PathwayPlanner'
 
 type Destination = {
   id: string
@@ -58,7 +60,7 @@ const destinations: Destination[] = [
     id: 'practice',
     title: 'Social Practice Town',
     description:
-      'Try different responses in a café, classroom, park, and shop.',
+      'Try different responses in a cafÃ©, classroom, park, and shop.',
     icon: Puzzle,
     color: '#ec91c4',
     number: '03',
@@ -80,6 +82,15 @@ const destinations: Destination[] = [
     icon: LayoutDashboard,
     color: '#b9a6e8',
     number: '05',
+  },
+  {
+    id: 'pathways',
+    title: 'My Pathway Planner',
+    description:
+      'Create personal learning goals and choose your own activity pathway.',
+    icon: Route,
+    color: '#9d8bd7',
+    number: '06',
   },
 ]
 
@@ -632,7 +643,7 @@ function App() {
           <p className="hero-description">
             Discover a world where learning feels like an adventure.
             Explore expressions, practice everyday situations, and discover
-            what works for you — one small step at a time.
+            what works for you â€” one small step at a time.
           </p>
 
           <div className="hero-actions">
@@ -657,7 +668,7 @@ function App() {
           <div className="universe-heading">
             <span>YOUR LEARNING</span>
             <strong>UNIVERSE</strong>
-            <small>Explore · Learn · Grow</small>
+            <small>Explore Â· Learn Â· Grow</small>
           </div>
           <div className="scene-label scene-label-top">
             <span className="scene-label-icon">
@@ -714,7 +725,7 @@ function App() {
           <div>
             <div className="eyebrow">PICK YOUR ADVENTURE</div>
             <h2>
-              Five spaces.{' '}
+              Six spaces.{' '}
               <span className="gradient-text">Endless discovery.</span>
             </h2>
             <p>
@@ -722,7 +733,7 @@ function App() {
               your mind.
             </p>
           </div>
-          <span className="section-count">01 — 05</span>
+          <span className="section-count">01 â€” 06</span>
         </div>
 
         <div className="module-grid">
@@ -787,7 +798,7 @@ function App() {
         </a>
 
         <p>Built for exploration. Designed with care.</p>
-        <span>© 2026 Autism Superpower</span>
+        <span>Â© 2026 Autism Superpower</span>
       </footer>
 
       {/* Expression Explorer */}
@@ -826,6 +837,11 @@ function App() {
         />
       )}
 
+      {/* Learner-Governed Pathway Planner */}
+      {selected?.id === 'pathways' && (
+        <PathwayPlanner onBack={() => setActiveModule(null)} />
+      )}
+
       {/* Floating Superpower AI assistant */}
       <AIAssistantWidget reducedMotion={reducedMotion} />
     </main>
@@ -833,3 +849,4 @@ function App() {
 }
 
 export default App
+

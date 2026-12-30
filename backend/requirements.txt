@@ -9,3 +9,5 @@ alembic
 pwdlib[argon2]
 PyJWT
 email-validator
+
+pytest>=9.0

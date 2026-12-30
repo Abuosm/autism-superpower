@@ -2,6 +2,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.activity_registry import EXPRESSION_ACTIVITY_IDS
 from app.core.database import get_db
 from app.core.dependencies import require_roles
 from app.models.expression_quiz_attempt import ExpressionQuizAttempt
@@ -22,7 +23,8 @@ learner_required = require_roles("learner")
 
 # Answer indices from the existing ExpressionExplorer.tsx quiz.
 ACTIVITY_ANSWER_KEYS = {
-    "expression-basics-v1": [1, 2, 1],
+    activity_id: [1, 2, 1]
+    for activity_id in EXPRESSION_ACTIVITY_IDS
 }
 
 
